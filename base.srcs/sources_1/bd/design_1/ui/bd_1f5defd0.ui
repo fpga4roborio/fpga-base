@@ -1,0 +1,58 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"2.0",
+   "Default View_TopLeft":"-5,-5",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 4 -x 1180 -y 570 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 4 -x 1180 -y 600 -defaultsOSRD
+preplace port port-id_EthRmiiRefClk -pg 1 -lvl 4 -x 1180 -y 340 -defaultsOSRD -right
+preplace port port-id_EthRmiiCrsDv -pg 1 -lvl 4 -x 1180 -y 200 -defaultsOSRD -right
+preplace port port-id_EthRmiiRxEr -pg 1 -lvl 4 -x 1180 -y 140 -defaultsOSRD -right
+preplace port port-id_EthRmiiTxEn -pg 1 -lvl 4 -x 1180 -y 20 -defaultsOSRD
+preplace port port-id_EthRmiiMdio -pg 1 -lvl 4 -x 1180 -y 480 -defaultsOSRD
+preplace port port-id_EthRmiiMdc -pg 1 -lvl 4 -x 1180 -y 540 -defaultsOSRD
+preplace portBus system_reset_n -pg 1 -lvl 4 -x 1180 -y 650 -defaultsOSRD
+preplace portBus EthRmiiRxd -pg 1 -lvl 4 -x 1180 -y 170 -defaultsOSRD -right
+preplace portBus EthRmiiTxd -pg 1 -lvl 4 -x 1180 -y 400 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 1 -x 250 -y 450 -defaultsOSRD
+preplace inst ilconstant_0 -pg 1 -lvl 3 -x 1020 -y 650 -defaultsOSRD
+preplace inst util_ds_buf_0 -pg 1 -lvl 3 -x 1020 -y 340 -defaultsOSRD -orient R180
+preplace inst ilconstant_1 -pg 1 -lvl 3 -x 1020 -y 240 -defaultsOSRD -orient R180
+preplace inst util_ds_buf_1 -pg 1 -lvl 3 -x 1020 -y 470 -defaultsOSRD
+preplace inst gmii_to_rmii_1 -pg 1 -lvl 2 -x 710 -y 160 -defaultsOSRD -orient R180
+preplace netloc EthRmiiCrsDv_1 1 2 2 880J 180 1160J
+preplace netloc EthRmiiRefClk_1 1 3 1 NJ 340
+preplace netloc EthRmiiRxEr_1 1 2 2 880J 140 NJ
+preplace netloc EthRmiiRxd_1 1 2 2 NJ 170 NJ
+preplace netloc Net 1 3 1 NJ 480
+preplace netloc gmii_to_rmii_1_cMacCol 1 1 1 500 120n
+preplace netloc gmii_to_rmii_1_cMacCrs 1 1 1 510 140n
+preplace netloc gmii_to_rmii_1_cMacRxClk 1 1 1 490 80n
+preplace netloc gmii_to_rmii_1_cMacRxDv 1 1 1 550 180n
+preplace netloc gmii_to_rmii_1_cMacRxEr 1 1 1 540 160n
+preplace netloc gmii_to_rmii_1_cMacRxd 1 1 1 560 200n
+preplace netloc gmii_to_rmii_1_cMacTxClk 1 1 1 530 100n
+preplace netloc gmii_to_rmii_1_cPhyTxEn 1 1 3 570 20 NJ 20 NJ
+preplace netloc gmii_to_rmii_1_cPhyTxd 1 1 3 570 400 NJ 400 NJ
+preplace netloc ilconstant_0_dout 1 3 1 NJ 650
+preplace netloc ilconstant_1_dout 1 2 1 880J 210n
+preplace netloc processing_system7_0_ENET0_GMII_TXD 1 1 2 N 310 850
+preplace netloc processing_system7_0_ENET0_GMII_TX_EN 1 1 2 480J 10 850
+preplace netloc processing_system7_0_ENET0_GMII_TX_ER 1 1 2 520 300 860
+preplace netloc processing_system7_0_ENET0_MDIO_MDC 1 1 3 480J 540 NJ 540 NJ
+preplace netloc processing_system7_0_ENET0_MDIO_O 1 1 2 NJ 510 880
+preplace netloc processing_system7_0_ENET0_MDIO_T 1 1 2 NJ 530 850
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 2 20 710 480
+preplace netloc util_ds_buf_0_BUFG_O 1 2 1 870J 230n
+preplace netloc util_ds_buf_1_IOBUF_IO_O 1 1 3 NJ 550 NJ 550 1160
+preplace netloc processing_system7_0_DDR 1 1 3 NJ 570 NJ 570 NJ
+preplace netloc processing_system7_0_FIXED_IO 1 1 3 NJ 590 NJ 590 1160J
+levelinfo -pg 1 0 250 710 1020 1180
+pagesize -pg 1 -db -bbox -sgen 0 0 1370 720
+"
+}
+{
+   "da_ps7_cnt":"1"
+}
