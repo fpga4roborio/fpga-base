@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xE5F9642365C2BB2B",
+      "boundary_crc": "0xBB5D1F375D8EEB45",
       "device": "xc7z020clg400-1",
       "gen_directory": "../../../../base.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -16,7 +16,8 @@
       "util_ds_buf_0": "",
       "ilconstant_1": "",
       "util_ds_buf_1": "",
-      "gmii_to_rmii_1": ""
+      "gmii_to_rmii_1": "",
+      "ilvector_logic_0": ""
     },
     "interface_ports": {
       "DDR": {
@@ -311,6 +312,19 @@
             "value_src": "default"
           }
         }
+      },
+      "EthIrq_n": {
+        "type": "intr",
+        "direction": "I",
+        "parameters": {
+          "PortWidth": {
+            "value": "1",
+            "value_src": "default_prop"
+          },
+          "SENSITIVITY": {
+            "value": "LEVEL_LOW"
+          }
+        }
       }
     },
     "components": {
@@ -430,8 +444,14 @@
           "PCW_FPGA_FCLK0_ENABLE": {
             "value": "1"
           },
+          "PCW_IRQ_F2P_INTR": {
+            "value": "1"
+          },
           "PCW_UIPARAM_ACT_DDR_FREQ_MHZ": {
             "value": "533.333374"
+          },
+          "PCW_USE_FABRIC_INTERRUPT": {
+            "value": "1"
           }
         },
         "interface_ports": {
@@ -709,6 +729,17 @@
             "direction": "O"
           }
         }
+      },
+      "ilvector_logic_0": {
+        "vlnv": "xilinx.com:inline_hdl:ilvector_logic:1.0",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          },
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -726,6 +757,12 @@
       }
     },
     "nets": {
+      "EthIrq_n_1": {
+        "ports": [
+          "EthIrq_n",
+          "ilvector_logic_0/Op1"
+        ]
+      },
       "EthRmiiCrsDv_1": {
         "ports": [
           "EthRmiiCrsDv",
@@ -820,6 +857,12 @@
         "ports": [
           "ilconstant_1/dout",
           "gmii_to_rmii_1/aSpeedIs100"
+        ]
+      },
+      "ilvector_logic_0_Res": {
+        "ports": [
+          "ilvector_logic_0/Res",
+          "processing_system7_0/IRQ_F2P"
         ]
       },
       "processing_system7_0_ENET0_GMII_TXD": {

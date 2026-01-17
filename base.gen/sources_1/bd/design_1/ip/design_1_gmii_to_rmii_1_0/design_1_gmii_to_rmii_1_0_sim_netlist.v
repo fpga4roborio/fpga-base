@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-// Date        : Fri Jan 16 16:22:36 2026
+// Date        : Fri Jan 16 20:50:48 2026
 // Host        : gvl610 running 64-bit Ubuntu 25.10
 // Command     : write_verilog -force -mode funcsim
 //               /home/gvl610/dev/fpga/base/base.gen/sources_1/bd/design_1/ip/design_1_gmii_to_rmii_1_0/design_1_gmii_to_rmii_1_0_sim_netlist.v
@@ -54,7 +54,6 @@ module design_1_gmii_to_rmii_1_0
 
   wire Clk;
   wire aPhyCrsDv;
-  wire aSpeedIs100;
   wire cMacCol;
   wire cMacCrs;
   wire cMacRxClk;
@@ -73,7 +72,6 @@ module design_1_gmii_to_rmii_1_0
   design_1_gmii_to_rmii_1_0_gmii_to_rmii inst
        (.Clk(Clk),
         .aPhyCrsDv(aPhyCrsDv),
-        .aSpeedIs100(aSpeedIs100),
         .cMacCol(cMacCol),
         .cMacCrs(cMacCrs),
         .cMacRxClk(cMacRxClk),
@@ -101,14 +99,13 @@ module design_1_gmii_to_rmii_1_0_gmii_to_rmii
     cMacRxClk,
     cPhyTxd,
     cPhyTxEn,
-    cMacTxd,
     cMacTxEn,
-    aPhyCrsDv,
     cMacTxEr,
+    cMacTxd,
     Clk,
+    aPhyCrsDv,
     cPhyRxd,
-    cPhyRxEr,
-    aSpeedIs100);
+    cPhyRxEr);
   output [7:0]cMacRxd;
   output cMacRxDv;
   output cMacRxEr;
@@ -118,27 +115,34 @@ module design_1_gmii_to_rmii_1_0_gmii_to_rmii
   output cMacRxClk;
   output [1:0]cPhyTxd;
   output cPhyTxEn;
-  input [7:0]cMacTxd;
   input cMacTxEn;
-  input aPhyCrsDv;
   input cMacTxEr;
+  input [7:0]cMacTxd;
   input Clk;
+  input aPhyCrsDv;
   input [1:0]cPhyRxd;
   input cPhyRxEr;
-  input aSpeedIs100;
 
   wire Clk;
-  (* DONT_TOUCH *) wire aPhyCrsDv;
-  wire aSpeedIs100;
+  wire aPhyCrsDv;
+  wire action;
+  wire action0_n_0;
   (* DONT_TOUCH *) wire cMacCol;
-  wire cMacCol_reg0;
+  (* DONT_TOUCH *) wire cMacCrs;
   (* DONT_TOUCH *) wire cMacRxClk;
   (* DONT_TOUCH *) wire cMacRxDv;
-  wire cMacRxDv0;
+  wire cMacRxDv_i_1_n_0;
   (* DONT_TOUCH *) wire cMacRxEr;
   wire cMacRxEr_i_1_n_0;
   (* DONT_TOUCH *) wire [7:0]cMacRxd;
+  wire \cMacRxd[0]_i_1_n_0 ;
+  wire \cMacRxd[1]_i_1_n_0 ;
+  wire \cMacRxd[2]_i_1_n_0 ;
   wire \cMacRxd[3]_i_1_n_0 ;
+  wire \cMacRxd[4]_i_1_n_0 ;
+  wire \cMacRxd[5]_i_1_n_0 ;
+  wire \cMacRxd[6]_i_1_n_0 ;
+  wire \cMacRxd[7]_i_1_n_0 ;
   (* DONT_TOUCH *) wire cMacTxClk;
   (* DONT_TOUCH *) wire cMacTxEn;
   (* DONT_TOUCH *) wire cMacTxEr;
@@ -147,297 +151,1000 @@ module design_1_gmii_to_rmii_1_0_gmii_to_rmii
   wire [1:0]cPhyRxd;
   wire cPhyTxEn;
   wire [1:0]cPhyTxd;
-  wire \cPhyTxd[0]_i_1_n_0 ;
-  wire \cPhyTxd[1]_i_1_n_0 ;
-  wire \clk_div_counter[3]_i_1_n_0 ;
-  wire [3:0]clk_div_counter_reg;
-  wire crs_dv_latched;
-  wire mac_clk_int;
-  wire mac_clk_int_i_1_n_0;
+  wire \cnt_action[0]_i_1_n_0 ;
+  wire \cnt_action[1]_i_1_n_0 ;
+  wire \cnt_action[2]_i_1_n_0 ;
+  wire \cnt_action[3]_i_1_n_0 ;
+  wire [3:0]cnt_action_reg;
+  wire mac_mii_rxc_reg;
+  wire mac_mii_rxc_reg_i_1_n_0;
+  wire mac_mii_txc_reg;
+  wire mac_mii_txc_reg_i_1_n_0;
+  wire mode_speed_r;
   wire [3:0]p_0_in;
-  wire rmii_cycle_low;
-  wire rmii_cycle_low_reg_n_0;
-  wire rx_er_latched;
-  wire [1:0]rxd_lower_latched;
+  wire [3:0]p_1_in;
+  wire \por_counter[4]_i_1_n_0 ;
+  wire [4:0]por_counter_reg;
+  wire rmii_crsdv_r;
+  wire rmii_rxer_r;
+  wire rmii_rxer_rr;
+  wire \rmii_txd_int[0]_i_1_n_0 ;
+  wire \rmii_txd_int[1]_i_1_n_0 ;
+  wire \rmii_txd_int_reg_n_0_[0] ;
+  wire \rmii_txd_int_reg_n_0_[1] ;
+  wire \rmii_txd_r[0]_i_1_n_0 ;
+  wire \rmii_txd_r[1]_i_1_n_0 ;
+  wire \rmii_txd_r_reg_n_0_[0] ;
+  wire \rmii_txd_r_reg_n_0_[1] ;
+  wire rmii_txen_int;
+  wire rmii_txen_int_i_1_n_0;
+  wire rstn;
+  wire rstn_async;
+  wire rstn_async_inv_i_1_n_0;
+  wire rstn_inv_i_1_n_0;
+  wire [7:7]rstn_shift;
+  wire \rstn_shift[1]_i_1_n_0 ;
+  wire \rstn_shift[2]_i_1_n_0 ;
+  wire \rstn_shift[3]_i_1_n_0 ;
+  wire \rstn_shift[4]_i_1_n_0 ;
+  wire \rstn_shift[5]_i_1_n_0 ;
+  wire \rstn_shift[6]_i_1_n_0 ;
+  wire \rstn_shift[7]_i_1_n_0 ;
+  wire \rstn_shift_reg_n_0_[0] ;
+  wire \rstn_shift_reg_n_0_[1] ;
+  wire \rstn_shift_reg_n_0_[2] ;
+  wire \rstn_shift_reg_n_0_[3] ;
+  wire \rstn_shift_reg_n_0_[4] ;
+  wire \rstn_shift_reg_n_0_[5] ;
+  wire \rstn_shift_reg_n_0_[6] ;
+  wire rx_busy1__1;
+  wire rx_busy_i_1_n_0;
+  wire rx_busy_reg_n_0;
+  wire rx_crs_i_1_n_0;
+  wire rx_crs_i_2_n_0;
+  wire rx_crs_i_3_n_0;
+  wire \rx_data[0]_i_1_n_0 ;
+  wire \rx_data[1]_i_1_n_0 ;
+  wire \rx_data[2]_i_1_n_0 ;
+  wire \rx_data[3]_i_1_n_0 ;
+  wire [3:0]rx_data_r;
+  wire \rx_data_reg_n_0_[0] ;
+  wire \rx_data_reg_n_0_[1] ;
+  wire \rx_data_reg_n_0_[2] ;
+  wire \rx_data_reg_n_0_[3] ;
+  wire rx_ena_i_1_n_0;
+  wire rx_ena_r;
+  wire rx_ena_reg_n_0;
+  wire rx_err0__0;
+  wire rx_err_i_1_n_0;
+  wire rx_err_i_3_n_0;
+  wire rx_err_r;
+  wire rx_err_reg_n_0;
+  wire sel;
 
-  assign cMacCrs = aPhyCrsDv;
   (* BOX_TYPE = "PRIMITIVE" *) 
   BUFG RxClk_bufg
-       (.I(mac_clk_int),
+       (.I(mac_mii_rxc_reg),
         .O(cMacRxClk));
   (* BOX_TYPE = "PRIMITIVE" *) 
   BUFG TxClk_bufg
-       (.I(mac_clk_int),
+       (.I(mac_mii_txc_reg),
         .O(cMacTxClk));
-  LUT2 #(
-    .INIT(4'h8)) 
-    cMacCol_i_1
-       (.I0(cMacTxEn),
-        .I1(aPhyCrsDv),
-        .O(cMacCol_reg0));
-  (* DONT_TOUCH *) 
-  (* KEEP = "yes" *) 
-  FDRE cMacCol_reg
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  LUT4 #(
+    .INIT(16'h0001)) 
+    action0
+       (.I0(cnt_action_reg[2]),
+        .I1(cnt_action_reg[3]),
+        .I2(cnt_action_reg[1]),
+        .I3(cnt_action_reg[0]),
+        .O(action0_n_0));
+  FDCE #(
+    .INIT(1'b0)) 
+    action_reg
        (.C(Clk),
         .CE(1'b1),
-        .D(cMacCol_reg0),
-        .Q(cMacCol),
-        .R(1'b0));
+        .CLR(rstn),
+        .D(action0_n_0),
+        .Q(action));
   LUT2 #(
     .INIT(4'h8)) 
+    cMacCol_inferred_i_1
+       (.I0(cMacCrs),
+        .I1(cMacTxEn),
+        .O(cMacCol));
+  LUT4 #(
+    .INIT(16'hEFE0)) 
     cMacRxDv_i_1
-       (.I0(aPhyCrsDv),
-        .I1(crs_dv_latched),
-        .O(cMacRxDv0));
+       (.I0(rx_ena_reg_n_0),
+        .I1(rx_ena_r),
+        .I2(mac_mii_rxc_reg),
+        .I3(cMacRxDv),
+        .O(cMacRxDv_i_1_n_0));
   (* DONT_TOUCH *) 
   (* KEEP = "yes" *) 
-  FDRE cMacRxDv_reg
+  FDCE cMacRxDv_reg
        (.C(Clk),
-        .CE(\cMacRxd[3]_i_1_n_0 ),
-        .D(cMacRxDv0),
-        .Q(cMacRxDv),
-        .R(1'b0));
-  LUT2 #(
-    .INIT(4'hE)) 
+        .CE(action),
+        .CLR(rstn),
+        .D(cMacRxDv_i_1_n_0),
+        .Q(cMacRxDv));
+  LUT6 #(
+    .INIT(64'hB888FFFFB8880000)) 
     cMacRxEr_i_1
-       (.I0(cPhyRxEr),
-        .I1(rx_er_latched),
+       (.I0(rx_err_reg_n_0),
+        .I1(rx_ena_reg_n_0),
+        .I2(rx_err_r),
+        .I3(rx_ena_r),
+        .I4(mac_mii_rxc_reg),
+        .I5(cMacRxEr),
         .O(cMacRxEr_i_1_n_0));
   (* DONT_TOUCH *) 
   (* KEEP = "yes" *) 
-  FDRE cMacRxEr_reg
+  FDCE cMacRxEr_reg
        (.C(Clk),
-        .CE(\cMacRxd[3]_i_1_n_0 ),
+        .CE(action),
+        .CLR(rstn),
         .D(cMacRxEr_i_1_n_0),
-        .Q(cMacRxEr),
-        .R(1'b0));
-  LUT1 #(
-    .INIT(2'h1)) 
+        .Q(cMacRxEr));
+  LUT6 #(
+    .INIT(64'hB888FFFFB8880000)) 
+    \cMacRxd[0]_i_1 
+       (.I0(\rx_data_reg_n_0_[0] ),
+        .I1(rx_ena_reg_n_0),
+        .I2(rx_ena_r),
+        .I3(rx_data_r[0]),
+        .I4(mac_mii_rxc_reg),
+        .I5(cMacRxd[0]),
+        .O(\cMacRxd[0]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'hB888FFFFB8880000)) 
+    \cMacRxd[1]_i_1 
+       (.I0(\rx_data_reg_n_0_[1] ),
+        .I1(rx_ena_reg_n_0),
+        .I2(rx_ena_r),
+        .I3(rx_data_r[1]),
+        .I4(mac_mii_rxc_reg),
+        .I5(cMacRxd[1]),
+        .O(\cMacRxd[1]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'hB888FFFFB8880000)) 
+    \cMacRxd[2]_i_1 
+       (.I0(\rx_data_reg_n_0_[2] ),
+        .I1(rx_ena_reg_n_0),
+        .I2(rx_ena_r),
+        .I3(rx_data_r[2]),
+        .I4(mac_mii_rxc_reg),
+        .I5(cMacRxd[2]),
+        .O(\cMacRxd[2]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'hB888FFFFB8880000)) 
     \cMacRxd[3]_i_1 
-       (.I0(rmii_cycle_low_reg_n_0),
+       (.I0(\rx_data_reg_n_0_[3] ),
+        .I1(rx_ena_reg_n_0),
+        .I2(rx_ena_r),
+        .I3(rx_data_r[3]),
+        .I4(mac_mii_rxc_reg),
+        .I5(cMacRxd[3]),
         .O(\cMacRxd[3]_i_1_n_0 ));
+  LUT2 #(
+    .INIT(4'h2)) 
+    \cMacRxd[4]_i_1 
+       (.I0(cMacRxd[4]),
+        .I1(mac_mii_rxc_reg),
+        .O(\cMacRxd[4]_i_1_n_0 ));
+  LUT2 #(
+    .INIT(4'h2)) 
+    \cMacRxd[5]_i_1 
+       (.I0(cMacRxd[5]),
+        .I1(mac_mii_rxc_reg),
+        .O(\cMacRxd[5]_i_1_n_0 ));
+  LUT2 #(
+    .INIT(4'h2)) 
+    \cMacRxd[6]_i_1 
+       (.I0(cMacRxd[6]),
+        .I1(mac_mii_rxc_reg),
+        .O(\cMacRxd[6]_i_1_n_0 ));
+  LUT2 #(
+    .INIT(4'h2)) 
+    \cMacRxd[7]_i_1 
+       (.I0(cMacRxd[7]),
+        .I1(mac_mii_rxc_reg),
+        .O(\cMacRxd[7]_i_1_n_0 ));
   (* DONT_TOUCH *) 
   (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[0] 
+  FDCE \cMacRxd_reg[0] 
        (.C(Clk),
-        .CE(\cMacRxd[3]_i_1_n_0 ),
-        .D(rxd_lower_latched[0]),
-        .Q(cMacRxd[0]),
-        .R(1'b0));
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[0]_i_1_n_0 ),
+        .Q(cMacRxd[0]));
   (* DONT_TOUCH *) 
   (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[1] 
+  FDCE \cMacRxd_reg[1] 
        (.C(Clk),
-        .CE(\cMacRxd[3]_i_1_n_0 ),
-        .D(rxd_lower_latched[1]),
-        .Q(cMacRxd[1]),
-        .R(1'b0));
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[1]_i_1_n_0 ),
+        .Q(cMacRxd[1]));
   (* DONT_TOUCH *) 
   (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[2] 
+  FDCE \cMacRxd_reg[2] 
        (.C(Clk),
-        .CE(\cMacRxd[3]_i_1_n_0 ),
-        .D(cPhyRxd[0]),
-        .Q(cMacRxd[2]),
-        .R(1'b0));
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[2]_i_1_n_0 ),
+        .Q(cMacRxd[2]));
   (* DONT_TOUCH *) 
   (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[3] 
+  FDCE \cMacRxd_reg[3] 
        (.C(Clk),
-        .CE(\cMacRxd[3]_i_1_n_0 ),
-        .D(cPhyRxd[1]),
-        .Q(cMacRxd[3]),
-        .R(1'b0));
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[3]_i_1_n_0 ),
+        .Q(cMacRxd[3]));
   (* DONT_TOUCH *) 
   (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[4] 
+  FDCE \cMacRxd_reg[4] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[4]_i_1_n_0 ),
+        .Q(cMacRxd[4]));
+  (* DONT_TOUCH *) 
+  (* KEEP = "yes" *) 
+  FDCE \cMacRxd_reg[5] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[5]_i_1_n_0 ),
+        .Q(cMacRxd[5]));
+  (* DONT_TOUCH *) 
+  (* KEEP = "yes" *) 
+  FDCE \cMacRxd_reg[6] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[6]_i_1_n_0 ),
+        .Q(cMacRxd[6]));
+  (* DONT_TOUCH *) 
+  (* KEEP = "yes" *) 
+  FDCE \cMacRxd_reg[7] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\cMacRxd[7]_i_1_n_0 ),
+        .Q(cMacRxd[7]));
+  FDCE cPhyTxEn_reg
        (.C(Clk),
         .CE(1'b1),
-        .D(cMacRxd[4]),
-        .Q(cMacRxd[4]),
-        .R(\cMacRxd[3]_i_1_n_0 ));
-  (* DONT_TOUCH *) 
-  (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[5] 
+        .CLR(rstn),
+        .D(rmii_txen_int),
+        .Q(cPhyTxEn));
+  FDCE \cPhyTxd_reg[0] 
        (.C(Clk),
         .CE(1'b1),
-        .D(cMacRxd[5]),
-        .Q(cMacRxd[5]),
-        .R(\cMacRxd[3]_i_1_n_0 ));
-  (* DONT_TOUCH *) 
-  (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[6] 
+        .CLR(rstn),
+        .D(\rmii_txd_int_reg_n_0_[0] ),
+        .Q(cPhyTxd[0]));
+  FDCE \cPhyTxd_reg[1] 
        (.C(Clk),
         .CE(1'b1),
-        .D(cMacRxd[6]),
-        .Q(cMacRxd[6]),
-        .R(\cMacRxd[3]_i_1_n_0 ));
-  (* DONT_TOUCH *) 
-  (* KEEP = "yes" *) 
-  FDRE \cMacRxd_reg[7] 
-       (.C(Clk),
-        .CE(1'b1),
-        .D(cMacRxd[7]),
-        .Q(cMacRxd[7]),
-        .R(\cMacRxd[3]_i_1_n_0 ));
-  FDRE cPhyTxEn_reg
-       (.C(Clk),
-        .CE(1'b1),
-        .D(cMacTxEn),
-        .Q(cPhyTxEn),
-        .R(1'b0));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    \cPhyTxd[0]_i_1 
-       (.I0(cMacTxd[0]),
-        .I1(rmii_cycle_low_reg_n_0),
-        .I2(cMacTxd[2]),
-        .O(\cPhyTxd[0]_i_1_n_0 ));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    \cPhyTxd[1]_i_1 
-       (.I0(cMacTxd[1]),
-        .I1(rmii_cycle_low_reg_n_0),
-        .I2(cMacTxd[3]),
-        .O(\cPhyTxd[1]_i_1_n_0 ));
-  FDRE \cPhyTxd_reg[0] 
-       (.C(Clk),
-        .CE(1'b1),
-        .D(\cPhyTxd[0]_i_1_n_0 ),
-        .Q(cPhyTxd[0]),
-        .R(1'b0));
-  FDRE \cPhyTxd_reg[1] 
-       (.C(Clk),
-        .CE(1'b1),
-        .D(\cPhyTxd[1]_i_1_n_0 ),
-        .Q(cPhyTxd[1]),
-        .R(1'b0));
+        .CLR(rstn),
+        .D(\rmii_txd_int_reg_n_0_[1] ),
+        .Q(cPhyTxd[1]));
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  LUT5 #(
+    .INIT(32'h00000155)) 
+    \cnt_action[0]_i_1 
+       (.I0(cnt_action_reg[0]),
+        .I1(cnt_action_reg[1]),
+        .I2(cnt_action_reg[2]),
+        .I3(cnt_action_reg[3]),
+        .I4(mode_speed_r),
+        .O(\cnt_action[0]_i_1_n_0 ));
+  LUT4 #(
+    .INIT(16'h0006)) 
+    \cnt_action[1]_i_1 
+       (.I0(cnt_action_reg[0]),
+        .I1(cnt_action_reg[1]),
+        .I2(cnt_action_reg[3]),
+        .I3(mode_speed_r),
+        .O(\cnt_action[1]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  LUT5 #(
+    .INIT(32'h00000078)) 
+    \cnt_action[2]_i_1 
+       (.I0(cnt_action_reg[0]),
+        .I1(cnt_action_reg[1]),
+        .I2(cnt_action_reg[2]),
+        .I3(cnt_action_reg[3]),
+        .I4(mode_speed_r),
+        .O(\cnt_action[2]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  LUT5 #(
+    .INIT(32'h00000180)) 
+    \cnt_action[3]_i_1 
+       (.I0(cnt_action_reg[0]),
+        .I1(cnt_action_reg[1]),
+        .I2(cnt_action_reg[2]),
+        .I3(cnt_action_reg[3]),
+        .I4(mode_speed_r),
+        .O(\cnt_action[3]_i_1_n_0 ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \cnt_action_reg[0] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(\cnt_action[0]_i_1_n_0 ),
+        .Q(cnt_action_reg[0]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \cnt_action_reg[1] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(\cnt_action[1]_i_1_n_0 ),
+        .Q(cnt_action_reg[1]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \cnt_action_reg[2] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(\cnt_action[2]_i_1_n_0 ),
+        .Q(cnt_action_reg[2]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \cnt_action_reg[3] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(\cnt_action[3]_i_1_n_0 ),
+        .Q(cnt_action_reg[3]));
   LUT1 #(
     .INIT(2'h1)) 
-    \clk_div_counter[0]_i_1 
-       (.I0(clk_div_counter_reg[0]),
+    mac_mii_rxc_reg_i_1
+       (.I0(mac_mii_rxc_reg),
+        .O(mac_mii_rxc_reg_i_1_n_0));
+  FDCE #(
+    .INIT(1'b0)) 
+    mac_mii_rxc_reg_reg
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(mac_mii_rxc_reg_i_1_n_0),
+        .Q(mac_mii_rxc_reg));
+  LUT1 #(
+    .INIT(2'h1)) 
+    mac_mii_txc_reg_i_1
+       (.I0(mac_mii_txc_reg),
+        .O(mac_mii_txc_reg_i_1_n_0));
+  FDCE #(
+    .INIT(1'b0)) 
+    mac_mii_txc_reg_reg
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(mac_mii_txc_reg_i_1_n_0),
+        .Q(mac_mii_txc_reg));
+  FDCE #(
+    .INIT(1'b0)) 
+    mode_speed_r_reg
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(1'b1),
+        .Q(mode_speed_r));
+  LUT5 #(
+    .INIT(32'h7FFFFFFF)) 
+    \por_counter0_inferred__0/i_ 
+       (.I0(por_counter_reg[3]),
+        .I1(por_counter_reg[4]),
+        .I2(por_counter_reg[1]),
+        .I3(por_counter_reg[2]),
+        .I4(por_counter_reg[0]),
+        .O(sel));
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  LUT1 #(
+    .INIT(2'h1)) 
+    \por_counter[0]_i_1 
+       (.I0(por_counter_reg[0]),
         .O(p_0_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT2 #(
     .INIT(4'h6)) 
-    \clk_div_counter[1]_i_1 
-       (.I0(clk_div_counter_reg[0]),
-        .I1(clk_div_counter_reg[1]),
+    \por_counter[1]_i_1 
+       (.I0(por_counter_reg[0]),
+        .I1(por_counter_reg[1]),
         .O(p_0_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT3 #(
     .INIT(8'h78)) 
-    \clk_div_counter[2]_i_1 
-       (.I0(clk_div_counter_reg[0]),
-        .I1(clk_div_counter_reg[1]),
-        .I2(clk_div_counter_reg[2]),
+    \por_counter[2]_i_1 
+       (.I0(por_counter_reg[0]),
+        .I1(por_counter_reg[1]),
+        .I2(por_counter_reg[2]),
         .O(p_0_in[2]));
-  LUT5 #(
-    .INIT(32'hEEEEEEE8)) 
-    \clk_div_counter[3]_i_1 
-       (.I0(aSpeedIs100),
-        .I1(clk_div_counter_reg[3]),
-        .I2(clk_div_counter_reg[2]),
-        .I3(clk_div_counter_reg[0]),
-        .I4(clk_div_counter_reg[1]),
-        .O(\clk_div_counter[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
-    \clk_div_counter[3]_i_2 
-       (.I0(clk_div_counter_reg[1]),
-        .I1(clk_div_counter_reg[0]),
-        .I2(clk_div_counter_reg[2]),
-        .I3(clk_div_counter_reg[3]),
+    \por_counter[3]_i_1 
+       (.I0(por_counter_reg[1]),
+        .I1(por_counter_reg[0]),
+        .I2(por_counter_reg[2]),
+        .I3(por_counter_reg[3]),
         .O(p_0_in[3]));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT5 #(
+    .INIT(32'hECCCCCCC)) 
+    \por_counter[4]_i_1 
+       (.I0(por_counter_reg[3]),
+        .I1(por_counter_reg[4]),
+        .I2(por_counter_reg[1]),
+        .I3(por_counter_reg[2]),
+        .I4(por_counter_reg[0]),
+        .O(\por_counter[4]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
-    \clk_div_counter_reg[0] 
+    \por_counter_reg[0] 
        (.C(Clk),
-        .CE(1'b1),
+        .CE(sel),
         .D(p_0_in[0]),
-        .Q(clk_div_counter_reg[0]),
-        .R(\clk_div_counter[3]_i_1_n_0 ));
+        .Q(por_counter_reg[0]),
+        .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \clk_div_counter_reg[1] 
+    \por_counter_reg[1] 
        (.C(Clk),
-        .CE(1'b1),
+        .CE(sel),
         .D(p_0_in[1]),
-        .Q(clk_div_counter_reg[1]),
-        .R(\clk_div_counter[3]_i_1_n_0 ));
+        .Q(por_counter_reg[1]),
+        .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \clk_div_counter_reg[2] 
+    \por_counter_reg[2] 
        (.C(Clk),
-        .CE(1'b1),
+        .CE(sel),
         .D(p_0_in[2]),
-        .Q(clk_div_counter_reg[2]),
-        .R(\clk_div_counter[3]_i_1_n_0 ));
+        .Q(por_counter_reg[2]),
+        .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \clk_div_counter_reg[3] 
+    \por_counter_reg[3] 
        (.C(Clk),
-        .CE(1'b1),
+        .CE(sel),
         .D(p_0_in[3]),
-        .Q(clk_div_counter_reg[3]),
-        .R(\clk_div_counter[3]_i_1_n_0 ));
-  FDRE crs_dv_latched_reg
+        .Q(por_counter_reg[3]),
+        .R(1'b0));
+  FDRE #(
+    .INIT(1'b0)) 
+    \por_counter_reg[4] 
        (.C(Clk),
-        .CE(rmii_cycle_low_reg_n_0),
+        .CE(1'b1),
+        .D(\por_counter[4]_i_1_n_0 ),
+        .Q(por_counter_reg[4]),
+        .R(1'b0));
+  FDCE #(
+    .INIT(1'b0)) 
+    rmii_crsdv_r_reg
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
         .D(aPhyCrsDv),
-        .Q(crs_dv_latched),
-        .R(1'b0));
-  LUT6 #(
-    .INIT(64'h00005557FFFFAAA8)) 
-    mac_clk_int_i_1
-       (.I0(clk_div_counter_reg[3]),
-        .I1(clk_div_counter_reg[2]),
-        .I2(clk_div_counter_reg[0]),
-        .I3(clk_div_counter_reg[1]),
-        .I4(aSpeedIs100),
-        .I5(mac_clk_int),
-        .O(mac_clk_int_i_1_n_0));
-  FDRE #(
+        .Q(rmii_crsdv_r));
+  FDCE #(
     .INIT(1'b0)) 
-    mac_clk_int_reg
+    \rmii_rxd_r_reg[0] 
        (.C(Clk),
         .CE(1'b1),
-        .D(mac_clk_int_i_1_n_0),
-        .Q(mac_clk_int),
-        .R(1'b0));
-  LUT1 #(
-    .INIT(2'h1)) 
-    rmii_cycle_low_i_1
-       (.I0(mac_clk_int),
-        .O(rmii_cycle_low));
-  FDRE #(
-    .INIT(1'b0)) 
-    rmii_cycle_low_reg
-       (.C(Clk),
-        .CE(1'b1),
-        .D(rmii_cycle_low),
-        .Q(rmii_cycle_low_reg_n_0),
-        .R(1'b0));
-  FDRE rx_er_latched_reg
-       (.C(Clk),
-        .CE(rmii_cycle_low_reg_n_0),
-        .D(cPhyRxEr),
-        .Q(rx_er_latched),
-        .R(1'b0));
-  FDRE \rxd_lower_latched_reg[0] 
-       (.C(Clk),
-        .CE(rmii_cycle_low_reg_n_0),
+        .CLR(rstn),
         .D(cPhyRxd[0]),
-        .Q(rxd_lower_latched[0]),
-        .R(1'b0));
-  FDRE \rxd_lower_latched_reg[1] 
+        .Q(p_1_in[2]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rmii_rxd_r_reg[1] 
        (.C(Clk),
-        .CE(rmii_cycle_low_reg_n_0),
+        .CE(1'b1),
+        .CLR(rstn),
         .D(cPhyRxd[1]),
-        .Q(rxd_lower_latched[1]),
+        .Q(p_1_in[3]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rmii_rxd_rr_reg[0] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(p_1_in[2]),
+        .Q(p_1_in[0]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rmii_rxd_rr_reg[1] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(p_1_in[3]),
+        .Q(p_1_in[1]));
+  FDCE #(
+    .INIT(1'b0)) 
+    rmii_rxer_r_reg
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(cPhyRxEr),
+        .Q(rmii_rxer_r));
+  FDCE #(
+    .INIT(1'b0)) 
+    rmii_rxer_rr_reg
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(rmii_rxer_r),
+        .Q(rmii_rxer_rr));
+  LUT5 #(
+    .INIT(32'h20FF2000)) 
+    \rmii_txd_int[0]_i_1 
+       (.I0(cMacTxEn),
+        .I1(cMacTxEr),
+        .I2(cMacTxd[0]),
+        .I3(mac_mii_txc_reg),
+        .I4(\rmii_txd_r_reg_n_0_[0] ),
+        .O(\rmii_txd_int[0]_i_1_n_0 ));
+  LUT5 #(
+    .INIT(32'hA8FFA800)) 
+    \rmii_txd_int[1]_i_1 
+       (.I0(cMacTxEn),
+        .I1(cMacTxd[1]),
+        .I2(cMacTxEr),
+        .I3(mac_mii_txc_reg),
+        .I4(\rmii_txd_r_reg_n_0_[1] ),
+        .O(\rmii_txd_int[1]_i_1_n_0 ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rmii_txd_int_reg[0] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rmii_txd_int[0]_i_1_n_0 ),
+        .Q(\rmii_txd_int_reg_n_0_[0] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rmii_txd_int_reg[1] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rmii_txd_int[1]_i_1_n_0 ),
+        .Q(\rmii_txd_int_reg_n_0_[1] ));
+  LUT6 #(
+    .INIT(64'h20FFFFFF20000000)) 
+    \rmii_txd_r[0]_i_1 
+       (.I0(cMacTxEn),
+        .I1(cMacTxEr),
+        .I2(cMacTxd[2]),
+        .I3(action),
+        .I4(mac_mii_txc_reg),
+        .I5(\rmii_txd_r_reg_n_0_[0] ),
+        .O(\rmii_txd_r[0]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'hA8FFFFFFA8000000)) 
+    \rmii_txd_r[1]_i_1 
+       (.I0(cMacTxEn),
+        .I1(cMacTxd[3]),
+        .I2(cMacTxEr),
+        .I3(action),
+        .I4(mac_mii_txc_reg),
+        .I5(\rmii_txd_r_reg_n_0_[1] ),
+        .O(\rmii_txd_r[1]_i_1_n_0 ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rmii_txd_r_reg[0] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(\rmii_txd_r[0]_i_1_n_0 ),
+        .Q(\rmii_txd_r_reg_n_0_[0] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rmii_txd_r_reg[1] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(\rmii_txd_r[1]_i_1_n_0 ),
+        .Q(\rmii_txd_r_reg_n_0_[1] ));
+  LUT4 #(
+    .INIT(16'hBF80)) 
+    rmii_txen_int_i_1
+       (.I0(cMacTxEn),
+        .I1(mac_mii_txc_reg),
+        .I2(action),
+        .I3(rmii_txen_int),
+        .O(rmii_txen_int_i_1_n_0));
+  FDCE #(
+    .INIT(1'b0)) 
+    rmii_txen_int_reg
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(rmii_txen_int_i_1_n_0),
+        .Q(rmii_txen_int));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT5 #(
+    .INIT(32'h7FFFFFFF)) 
+    rstn_async_inv_i_1
+       (.I0(por_counter_reg[0]),
+        .I1(por_counter_reg[2]),
+        .I2(por_counter_reg[1]),
+        .I3(por_counter_reg[4]),
+        .I4(por_counter_reg[3]),
+        .O(rstn_async_inv_i_1_n_0));
+  (* inverted = "yes" *) 
+  FDRE #(
+    .INIT(1'b1)) 
+    rstn_async_reg_inv
+       (.C(Clk),
+        .CE(1'b1),
+        .D(rstn_async_inv_i_1_n_0),
+        .Q(rstn_async),
         .R(1'b0));
+  LUT2 #(
+    .INIT(4'h7)) 
+    rstn_inv_i_1
+       (.I0(rstn_shift),
+        .I1(mode_speed_r),
+        .O(rstn_inv_i_1_n_0));
+  (* inverted = "yes" *) 
+  FDPE #(
+    .INIT(1'b1)) 
+    rstn_reg_inv
+       (.C(Clk),
+        .CE(1'b1),
+        .D(rstn_inv_i_1_n_0),
+        .PRE(rstn_async),
+        .Q(rstn));
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \rstn_shift[1]_i_1 
+       (.I0(\rstn_shift_reg_n_0_[0] ),
+        .I1(mode_speed_r),
+        .O(\rstn_shift[1]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \rstn_shift[2]_i_1 
+       (.I0(\rstn_shift_reg_n_0_[1] ),
+        .I1(mode_speed_r),
+        .O(\rstn_shift[2]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \rstn_shift[3]_i_1 
+       (.I0(\rstn_shift_reg_n_0_[2] ),
+        .I1(mode_speed_r),
+        .O(\rstn_shift[3]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \rstn_shift[4]_i_1 
+       (.I0(\rstn_shift_reg_n_0_[3] ),
+        .I1(mode_speed_r),
+        .O(\rstn_shift[4]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \rstn_shift[5]_i_1 
+       (.I0(\rstn_shift_reg_n_0_[4] ),
+        .I1(mode_speed_r),
+        .O(\rstn_shift[5]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \rstn_shift[6]_i_1 
+       (.I0(\rstn_shift_reg_n_0_[5] ),
+        .I1(mode_speed_r),
+        .O(\rstn_shift[6]_i_1_n_0 ));
+  LUT2 #(
+    .INIT(4'h8)) 
+    \rstn_shift[7]_i_1 
+       (.I0(\rstn_shift_reg_n_0_[6] ),
+        .I1(mode_speed_r),
+        .O(\rstn_shift[7]_i_1_n_0 ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[0] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(mode_speed_r),
+        .Q(\rstn_shift_reg_n_0_[0] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[1] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(\rstn_shift[1]_i_1_n_0 ),
+        .Q(\rstn_shift_reg_n_0_[1] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[2] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(\rstn_shift[2]_i_1_n_0 ),
+        .Q(\rstn_shift_reg_n_0_[2] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[3] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(\rstn_shift[3]_i_1_n_0 ),
+        .Q(\rstn_shift_reg_n_0_[3] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[4] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(\rstn_shift[4]_i_1_n_0 ),
+        .Q(\rstn_shift_reg_n_0_[4] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[5] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(\rstn_shift[5]_i_1_n_0 ),
+        .Q(\rstn_shift_reg_n_0_[5] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[6] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(\rstn_shift[6]_i_1_n_0 ),
+        .Q(\rstn_shift_reg_n_0_[6] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rstn_shift_reg[7] 
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn_async),
+        .D(\rstn_shift[7]_i_1_n_0 ),
+        .Q(rstn_shift));
+  LUT5 #(
+    .INIT(32'hFF20F520)) 
+    rx_busy_i_1
+       (.I0(action),
+        .I1(rx_busy1__1),
+        .I2(rmii_crsdv_r),
+        .I3(rx_busy_reg_n_0),
+        .I4(rx_ena_reg_n_0),
+        .O(rx_busy_i_1_n_0));
+  FDCE #(
+    .INIT(1'b0)) 
+    rx_busy_reg
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(rx_busy_i_1_n_0),
+        .Q(rx_busy_reg_n_0));
+  LUT6 #(
+    .INIT(64'hABFBFFFFA8080000)) 
+    rx_crs_i_1
+       (.I0(rx_crs_i_2_n_0),
+        .I1(rx_crs_i_3_n_0),
+        .I2(rx_busy_reg_n_0),
+        .I3(rx_ena_reg_n_0),
+        .I4(action),
+        .I5(cMacCrs),
+        .O(rx_crs_i_1_n_0));
+  LUT4 #(
+    .INIT(16'hAB00)) 
+    rx_crs_i_2
+       (.I0(rx_busy_reg_n_0),
+        .I1(p_1_in[0]),
+        .I2(p_1_in[1]),
+        .I3(rmii_crsdv_r),
+        .O(rx_crs_i_2_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  LUT5 #(
+    .INIT(32'h111FFFFF)) 
+    rx_crs_i_3
+       (.I0(p_1_in[2]),
+        .I1(p_1_in[3]),
+        .I2(p_1_in[1]),
+        .I3(p_1_in[0]),
+        .I4(rmii_crsdv_r),
+        .O(rx_crs_i_3_n_0));
+  FDCE #(
+    .INIT(1'b0)) 
+    rx_crs_reg
+       (.C(Clk),
+        .CE(1'b1),
+        .CLR(rstn),
+        .D(rx_crs_i_1_n_0),
+        .Q(cMacCrs));
+  LUT5 #(
+    .INIT(32'h40700000)) 
+    \rx_data[0]_i_1 
+       (.I0(rx_ena_reg_n_0),
+        .I1(rx_busy_reg_n_0),
+        .I2(rmii_crsdv_r),
+        .I3(rx_busy1__1),
+        .I4(p_1_in[0]),
+        .O(\rx_data[0]_i_1_n_0 ));
+  LUT5 #(
+    .INIT(32'h40700000)) 
+    \rx_data[1]_i_1 
+       (.I0(rx_ena_reg_n_0),
+        .I1(rx_busy_reg_n_0),
+        .I2(rmii_crsdv_r),
+        .I3(rx_busy1__1),
+        .I4(p_1_in[1]),
+        .O(\rx_data[1]_i_1_n_0 ));
+  LUT5 #(
+    .INIT(32'h40700000)) 
+    \rx_data[2]_i_1 
+       (.I0(rx_ena_reg_n_0),
+        .I1(rx_busy_reg_n_0),
+        .I2(rmii_crsdv_r),
+        .I3(rx_busy1__1),
+        .I4(p_1_in[2]),
+        .O(\rx_data[2]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  LUT5 #(
+    .INIT(32'h40700000)) 
+    \rx_data[3]_i_1 
+       (.I0(rx_ena_reg_n_0),
+        .I1(rx_busy_reg_n_0),
+        .I2(rmii_crsdv_r),
+        .I3(rx_busy1__1),
+        .I4(p_1_in[3]),
+        .O(\rx_data[3]_i_1_n_0 ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_r_reg[0] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data_reg_n_0_[0] ),
+        .Q(rx_data_r[0]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_r_reg[1] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data_reg_n_0_[1] ),
+        .Q(rx_data_r[1]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_r_reg[2] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data_reg_n_0_[2] ),
+        .Q(rx_data_r[2]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_r_reg[3] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data_reg_n_0_[3] ),
+        .Q(rx_data_r[3]));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_reg[0] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data[0]_i_1_n_0 ),
+        .Q(\rx_data_reg_n_0_[0] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_reg[1] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data[1]_i_1_n_0 ),
+        .Q(\rx_data_reg_n_0_[1] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_reg[2] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data[2]_i_1_n_0 ),
+        .Q(\rx_data_reg_n_0_[2] ));
+  FDCE #(
+    .INIT(1'b0)) 
+    \rx_data_reg[3] 
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(\rx_data[3]_i_1_n_0 ),
+        .Q(\rx_data_reg_n_0_[3] ));
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  LUT4 #(
+    .INIT(16'h4070)) 
+    rx_ena_i_1
+       (.I0(rx_ena_reg_n_0),
+        .I1(rx_busy_reg_n_0),
+        .I2(rmii_crsdv_r),
+        .I3(rx_busy1__1),
+        .O(rx_ena_i_1_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  LUT4 #(
+    .INIT(16'h111F)) 
+    rx_ena_i_2
+       (.I0(p_1_in[0]),
+        .I1(p_1_in[1]),
+        .I2(p_1_in[3]),
+        .I3(p_1_in[2]),
+        .O(rx_busy1__1));
+  FDCE #(
+    .INIT(1'b0)) 
+    rx_ena_r_reg
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(rx_ena_reg_n_0),
+        .Q(rx_ena_r));
+  FDCE #(
+    .INIT(1'b0)) 
+    rx_ena_reg
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(rx_ena_i_1_n_0),
+        .Q(rx_ena_reg_n_0));
+  LUT6 #(
+    .INIT(64'h4000400040FF4000)) 
+    rx_err_i_1
+       (.I0(rx_ena_reg_n_0),
+        .I1(rmii_crsdv_r),
+        .I2(rx_err0__0),
+        .I3(rx_busy_reg_n_0),
+        .I4(rx_err_i_3_n_0),
+        .I5(rx_busy1__1),
+        .O(rx_err_i_1_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT2 #(
+    .INIT(4'hE)) 
+    rx_err_i_2
+       (.I0(rmii_rxer_r),
+        .I1(rmii_rxer_rr),
+        .O(rx_err0__0));
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT5 #(
+    .INIT(32'hFFF20000)) 
+    rx_err_i_3
+       (.I0(p_1_in[1]),
+        .I1(p_1_in[0]),
+        .I2(rmii_rxer_r),
+        .I3(rmii_rxer_rr),
+        .I4(rmii_crsdv_r),
+        .O(rx_err_i_3_n_0));
+  FDCE #(
+    .INIT(1'b0)) 
+    rx_err_r_reg
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(rx_err_reg_n_0),
+        .Q(rx_err_r));
+  FDCE #(
+    .INIT(1'b0)) 
+    rx_err_reg
+       (.C(Clk),
+        .CE(action),
+        .CLR(rstn),
+        .D(rx_err_i_1_n_0),
+        .Q(rx_err_reg_n_0));
 endmodule
 `ifndef GLBL
 `define GLBL

@@ -27,9 +27,17 @@ set EthRmiiRefClkPeriod 20.000
 create_clock -name EthRmiiRefClk -period $EthRmiiRefClkPeriod [get_ports EthRmiiRefClk]
 set_input_jitter EthRmiiRefClk 0.350
 
-# Generated Clocks
-create_generated_clock -name EthRmiiRxClk -source [get_pins -hierarchical -filter {NAME =~ *gmii_to_rmii_1/Clk}] -divide_by 2 [get_pins -hierarchical -filter {NAME =~ *gmii_to_rmii_1/cMacRxClk}]
-create_generated_clock -name EthRmiiTxClk -source [get_pins -hierarchical -filter {NAME =~ *gmii_to_rmii_1/Clk}] -divide_by 2 [get_pins -hierarchical -filter {NAME =~ *gmii_to_rmii_1/cMacTxClk}]
+# TX Clock Constraint
+#create_generated_clock -name EthRmiiTxClk \
+#    -source [get_pins -hierarchical -filter {NAME =~ *cTxClk_reg*/C}] \
+#    -divide_by 2 \
+#    [get_pins -hierarchical -filter {NAME =~ *cTxClk_reg*/Q}]
+
+# RX Clock Constraint
+#create_generated_clock -name EthRmiiRxClk \
+#    -source [get_pins -hierarchical -filter {NAME =~ *cRxClk_reg*/C}] \
+#    -divide_by 2 \
+#    [get_pins -hierarchical -filter {NAME =~ *cRxClk_reg*/Q}]
 
 # RX Input Delays
 set_input_delay -max 16.36 -clock EthRmiiRefClk [get_ports "EthRmiiRxd* EthRmiiCrsDv EthRmiiRxEr"]

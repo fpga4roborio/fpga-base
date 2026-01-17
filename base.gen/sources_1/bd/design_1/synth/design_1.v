@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-//Date        : Fri Jan 16 16:22:11 2026
+//Date        : Fri Jan 16 20:58:17 2026
 //Host        : gvl610 running 64-bit Ubuntu 25.10
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=6,numReposBlks=6,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_ps7_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=7,numReposBlks=7,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_ps7_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (DDR_addr,
     DDR_ba,
@@ -27,6 +27,7 @@ module design_1
     DDR_ras_n,
     DDR_reset_n,
     DDR_we_n,
+    EthIrq_n,
     EthRmiiCrsDv,
     EthRmiiMdc,
     EthRmiiMdio,
@@ -57,6 +58,7 @@ module design_1
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR RAS_N" *) inout DDR_ras_n;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR RESET_N" *) inout DDR_reset_n;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR WE_N" *) inout DDR_we_n;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:interrupt:1.0 INTR.ETHIRQ_N INTERRUPT" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME INTR.ETHIRQ_N, PortWidth 1, SENSITIVITY LEVEL_LOW" *) input EthIrq_n;
   (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 DATA.ETHRMIICRSDV DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DATA.ETHRMIICRSDV, LAYERED_METADATA undef" *) input EthRmiiCrsDv;
   (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 DATA.ETHRMIIMDC DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DATA.ETHRMIIMDC, LAYERED_METADATA undef" *) output EthRmiiMdc;
   (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 DATA.ETHRMIIMDIO DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DATA.ETHRMIIMDIO, LAYERED_METADATA undef" *) inout EthRmiiMdio;
@@ -88,6 +90,7 @@ module design_1
   wire DDR_ras_n;
   wire DDR_reset_n;
   wire DDR_we_n;
+  wire EthIrq_n;
   wire EthRmiiCrsDv;
   wire EthRmiiMdc;
   wire EthRmiiMdio;
@@ -110,6 +113,7 @@ module design_1
   wire [7:0]gmii_to_rmii_1_cMacRxd;
   wire gmii_to_rmii_1_cMacTxClk;
   wire [0:0]ilconstant_1_dout;
+  wire [0:0]ilvector_logic_0_Res;
   wire [7:0]processing_system7_0_ENET0_GMII_TXD;
   wire [0:0]processing_system7_0_ENET0_GMII_TX_EN;
   wire [0:0]processing_system7_0_ENET0_GMII_TX_ER;
@@ -140,6 +144,7 @@ module design_1
         .cPhyTxd(EthRmiiTxd));
   assign system_reset_n = 1'h1;
   assign ilconstant_1_dout = 1'h1;
+  assign ilvector_logic_0_Res = ~ EthIrq_n;
   design_1_processing_system7_0_0 processing_system7_0
        (.DDR_Addr(DDR_addr),
         .DDR_BankAddr(DDR_ba),
@@ -174,6 +179,7 @@ module design_1
         .ENET0_MDIO_O(processing_system7_0_ENET0_MDIO_O),
         .ENET0_MDIO_T(processing_system7_0_ENET0_MDIO_T),
         .FCLK_CLK0(processing_system7_0_FCLK_CLK0),
+        .IRQ_F2P(ilvector_logic_0_Res),
         .MIO(FIXED_IO_mio),
         .M_AXI_GP0_ACLK(processing_system7_0_FCLK_CLK0),
         .M_AXI_GP0_ARREADY(1'b0),

@@ -95,7 +95,8 @@ design_1_sv your_instance_name (
   .EthRmiiMdio(EthRmiiMdio), // inout wire EthRmiiMdio
   .EthRmiiMdc(EthRmiiMdc), // output wire EthRmiiMdc
   .EthRmiiRxd(EthRmiiRxd), // input wire [1:0] EthRmiiRxd
-  .EthRmiiTxd(EthRmiiTxd) // output wire [1:0] EthRmiiTxd
+  .EthRmiiTxd(EthRmiiTxd), // output wire [1:0] EthRmiiTxd
+  .EthIrq_n(EthIrq_n) // input wire EthIrq_n
 );
 // INST_TAG_END ------  End cut for WRAPPER INSTANTIATION Template  ------
 

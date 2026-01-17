@@ -112,7 +112,9 @@ module design_1_sv (
   (* X_INTERFACE_IGNORE = "true" *)
   input wire [1:0] EthRmiiRxd,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire [1:0] EthRmiiTxd
+  output wire [1:0] EthRmiiTxd,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire EthIrq_n
 );
 
   design_1 inst (
@@ -145,7 +147,8 @@ module design_1_sv (
     .EthRmiiMdio(EthRmiiMdio),
     .EthRmiiMdc(EthRmiiMdc),
     .EthRmiiRxd(EthRmiiRxd),
-    .EthRmiiTxd(EthRmiiTxd)
+    .EthRmiiTxd(EthRmiiTxd),
+    .EthIrq_n(EthIrq_n)
   );
 
 endmodule
